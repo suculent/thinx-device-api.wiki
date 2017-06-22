@@ -1,8 +1,8 @@
 # THiNX Device API
 
-Always when we encounter new IoT platform, first thing we ask for is seamless developer UX, security and portability. So we have decided to go own, completely transparent way. 
+Always when we encounter new IoT platform, first thing we ask for is transparency, security, portability and DX (yes, the Developer Experience; a new buzzword ©THiNX 2017). So we have decided to go on our own, open-source, public and completely transparent way. Our test WiFi AP's are public and you're free to use them with credentials disclosed in the source code.
 
-We're trying to write secure code while giving it off to public scrutiny, we expect your inputs and we run regular dependency checks in order not to get flu from someone else. All the code is verified on CI using SourceClear, Sonarqube and others.
+We're striving to write secure code while giving it off to public scrutiny, we expect your inputs and we run regular dependency checks in order not to get flu from someone else. All the code is verified on CI using SourceClear, Sonarqube and others.
 
 You can join us, if you are solving similar provlem.
 
