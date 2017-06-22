@@ -1,4 +1,10 @@
-Welcome to the thinx-device-api wiki!
+# THiNX Device API
+
+Always when we encounter new IoT platform, first thing we ask for is seamless developer UX, security and portability. So we have decided to go own, completely transparent way. 
+
+We're trying to write secure code while giving it off to public scrutiny, we expect your inputs and we run regular dependency checks in order not to get flu from someone else. All the code is verified on CI using SourceClear, Sonarqube and others.
+
+You can join us, if you are solving similar provlem.
 
 This is second commit in order to start some documentation besides installation records for test server at [http://thinx.cloud](http://thinx.cloud).
 
@@ -6,13 +12,15 @@ There are several things in need of documentation now, because there are takeove
 
 # User Manual
 
-## Tutorials
+## 5 steps to IoT heaven
 
-1. Create account
+1. Create account at our example [THiNX](http://thinx.cloud) server
 2. Get API Key
 3. Check out platform library and insert API Key
 4. Register the device
 5. Observer, attach, rebuild, update, notify...
+
+
 
 ## Remote Things Management (RTM) Console Overview
 
@@ -39,4 +47,3 @@ Key-value based environment strings you define will be injected as variables to 
 Personal details. Nobody expects those to be true. Your account is activated based on e-mail and that's enough. You can use any name, any avatar, nobody cares and all the data are kept as secure as possible anyway, because that's how we do it.
 
 However, it enables you to enter your phone number and **get in touch with us directly as a developer**. Additionaly it provides Notification settings (we don't send any notifications at all, but seriously, we need a consent in case we'd actually need to do that).
-
