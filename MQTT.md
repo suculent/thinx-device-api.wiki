@@ -96,6 +96,7 @@ Each notification has a corellation-id called `nid` which is currently based on 
 1. Device finds out it has update available
 2. Device sends actionable notification in following format:
 
+```
     {
         notification: {
         nid: "nid:12345A",
@@ -105,9 +106,11 @@ Each notification has a corellation-id called `nid` which is currently based on 
         response_type: "bool"
         }
     }
+```
     
 3. The transaction is kept in Redis, notification is extended with UDID and NID in Messenger.js and forwarded to web interface using websocket.
 
+```
     {
         notification: {
         nid: "nid:12345A",
@@ -119,6 +122,7 @@ Each notification has a corellation-id called `nid` which is currently based on 
         done: true
         }
     }
+```
 
 4. User responds to notification using Yes/No buttons (or string in future) and the reply to notification is sent using API call to the MQTT queue and forwarded using Messenger back to the device and stored to Redis.
 
