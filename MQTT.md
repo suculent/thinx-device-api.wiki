@@ -99,6 +99,7 @@ Each notification has a corellation-id called `nid` which is currently based on 
 ```
     {
         notification: {
+        udid: "41528570-6965-11e7-9b6d-6924bbc83a7c",
         nid: "nid:12345A",
         title: "Firmware update available",
         body: "Do you want to update your device now?",
@@ -113,6 +114,7 @@ Each notification has a corellation-id called `nid` which is currently based on 
 ```
     {
         notification: {
+        udid: "41528570-6965-11e7-9b6d-6924bbc83a7c",
         nid: "nid:12345A",
         title: "Firmware update available",
         body: "Do you want to update your device now?",
