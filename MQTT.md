@@ -46,13 +46,22 @@ There are two designated channels:
 **/owner_id/udid/status** - for status (connected/disconnected/registration) messages
 
 Device SHOULD send status notifications and registration data to this channel in order to aquire possible firmware update.
+
+Status channels take all the heavy annoying high-speed traffic.
 		
         
 ### Device Channel
 
 **/owner_id/udid** - for user communication with device
 
-The device channel is used for general communication to the device (e.g. respond to Actionable Notifications)
+The device channel is used for human communication to the device (e.g. respond to Actionable Notifications).
+
+
+### Shared Channel
+
+**/owner_id/shared** - for user communication between devices of same owner
+
+The device channel is used for machine-to-machine communication between devices of same owner, because devices otherwise do not have access to others’ channels.
 
 
 ## Notifications
