@@ -6,7 +6,7 @@ We're striving to write secure code while giving it off to public scrutiny, we e
 
 You can join us, if you are solving similar problem.
 
-This is second commit in order to start some documentation besides installation records for test server at [http://thinx.cloud](http://thinx.cloud).
+This is second commit in order to start some documentation besides installation records for test server at [http://rtm.thinx.cloud](http://rtm.thinx.cloud).
 
 There are several things in need of documentation now, because there are takeovers between different platforms/environments/interfaces.
 
@@ -14,7 +14,7 @@ There are several things in need of documentation now, because there are takeove
 
 ## 5 steps to IoT heaven
 
-1. Create account at our example [THiNX](http://thinx.cloud) server
+1. Create account at our example [THiNX](http://rtm.thinx.cloud) server
 2. Get API Key
 3. Check out platform library and insert API Key
 4. Register the device
