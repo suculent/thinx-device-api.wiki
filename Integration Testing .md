@@ -19,7 +19,7 @@ There are some registered identifiers for keys, devices and users, that should n
 
 **Build Tests**
 
-* GIT Repositories for PIO, LUA, INO, UPY and MOS firmwares/builders
+* GIT Repositories for PIO, Lua, INO, UPY and MOS firmwares/builders
 
 **User Activation Test**
 
