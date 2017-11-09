@@ -31,6 +31,8 @@ You can perform device property updates as well as link, build and deploy firmwa
 Devices can be transferred between accounts.
 Config updates can pushed in bulk.
 
+The dashboard displays various information about the device, but most interesting would be probably the `status`. As many devices are not able to send anything except for a couple bytes, you can write and attach Status Transformer functions to your devices. Those will for example convert status 0xba8e3c662 to human-readable variant "Battery 3.42V".
+
 ### API KEYS
 
 Those are access keys for you and your devices. You can create as many keys as you like, preferably one per device. 
