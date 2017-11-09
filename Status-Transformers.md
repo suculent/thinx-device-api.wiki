@@ -1,27 +1,41 @@
 This is internal feature in development. Similarly to AWS Lambda, it's a cloud-based JavaScript function, executed when your device updates its `status` attribute. 
 
-As a user, you will be allowed to manage such functions and attach them to your device.
+As a user, you manage such functions and attach them to your device.
 
 # Description
 
 Status transformer is a JavaScript function, that takes at least one parameter (`status` as string), and is expected to process it and return a human-readable value.
 Optionally, the function can receive a limited device descriptor, that should help you identifying the device using UDID or Alias.
+In case the transformer will not return anything, status will not be transformed, but the function will executed.
 And one more thing... keep in mind, that you can also perform URL requests as well as a webhook to integrate any other service outside THiNX. 
 
-# Example
+> Status Transformers are not expected to be executed inside thinx-device-api. There will be separate execution environment dedicated using Docker, or possibly using AWS Lambda Integration.
+
+# 1. Minimal Example
+
+```
+//
+// Sample `no-op` Transformer
+//
+
+var transformer = function(status, device) {
+    return status; 
+};
+```
+
+# 2. Battery Example
 
 ## Device
 
-IoT device is sending its battery voltage. The value is prefixed by `0xba` (battery) and encoded to a float value. Keep in mind, that the device has an ARM CPU while the cloud is running on x86 machine - therefore there's a difference in endianness of the value.
+IoT device is sending its battery voltage. The value is prefixed by `0xba` (battery) and encoded to a float value. Keeping in mind, that the device has an ARM CPU while the cloud is running on x86 machine, there's a need to change endianness of the incoming value.
 
 > See the device code at https://github.com/suculent/thinx-example-battery-uart-wifi
 
-## Status Transformer
+## Status Transformer Code
 
 ```
-
 //
-// Sample tag byte->float parser
+// Sample tag & byte/float Transformer
 // Expected value is 0xbaXXXXXXXX where XXXXXXXX are 4 bytes float battery voltage
 // (You may decide on your own tag length or structure, this is just an example.)
 //
@@ -38,7 +52,7 @@ var transformer = function(status, device) {
         icon = "#!"; // show yellow warning sign when battery is bellow specified level
       }
       return "Battery " + voltage + " V" + icon;
-    } else {
+    } else { 
       return status; // in case return value is undefined, original status will be displayed
     }
 
@@ -46,7 +60,7 @@ var transformer = function(status, device) {
     // Convenience functions
     //
 
-    // Convert between endians			
+    // Converts between endians			
     var flipHexString = function(hexValue, hexDigits) {
       var h = hexValue.substr(0, 2);
       for (var i = 0; i < hexDigits; ++i) {
@@ -55,12 +69,11 @@ var transformer = function(status, device) {
       return h;
     };
 
-    // Convert hexadecimal value to float
+    // Converts hexadecimal value to float
     var hexToFloat = function(hex) {
       var s = hex >> 31 ? -1 : 1;
       var e = (hex >> 23) & 0xFF;
       return s * (hex & 0x7fffff | 0x800000) * 1.0 / Math.pow(2, 23) * Math.pow(2, (e - 127));
     };
-
 };
 ```
