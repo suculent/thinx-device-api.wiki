@@ -26,7 +26,7 @@ IoT device is sending its battery voltage. The value is prefixed by `0xba` (batt
 // (You may decide on your own tag length or structure, this is just an example.)
 //
 
-function(status, device) {
+var transformer = function(status, device) {
 
     // Check the prefix for 'ba'
     const tag = ststr.substr(0, 2); // start, length
