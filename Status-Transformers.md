@@ -14,13 +14,12 @@ And one more thing... keep in mind, that you can also perform URL requests as we
 # 1. Minimal Example
 
 ```
-//
-// Sample `no-op` Transformer
-//
+// Minimal `no-op` Transformer (always start with comment!)
 
 var transformer = function(status, device) {
     return status; 
 };
+return transformer = function(status, device);
 ```
 
 # 2. SimpleCell Example
@@ -36,6 +35,7 @@ var transformer = function(status, device) {
     return status; 
   }
 };
+return transformer = function(status, device);
 ```
 
 # 3. Battery Example
@@ -91,4 +91,6 @@ var transformer = function(status, device) {
       return s * (hex & 0x7fffff | 0x800000) * 1.0 / Math.pow(2, 23) * Math.pow(2, (e - 127));
     };
 };
+
+return transformer = function(status, device);
 ```
