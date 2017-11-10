@@ -1,6 +1,6 @@
 # Dockerized Builders
 
-Dockerized builders provide build support for various languages and platforms, and allow for extending THiNX server with support for any other platform.
+In THiNX CI, Dockerized builders provide build support for various languages and platforms, and allow for extending THiNX server with support for any other platform.
 
 ### How it works
 
@@ -21,6 +21,8 @@ arduino:
   arch: esp8266
   board: d1_mini
   flash_ld: eagle.flash.4m1m.ld
+  f_cpu: 80
+  flash_size: 4M
   libs:
     - THiNX
     - PubSubClient
