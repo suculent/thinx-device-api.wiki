@@ -73,6 +73,8 @@ Device may request an update:
 
 ### Wemos D1 Mini 2.1.0
 
+* Test Periperals: LPWAN SigFox Node, Telekom Design TD1208 SigFox
+
 ### Wemos D1 Mini 2.2.0 EAV
 
 ### ESP32 WROOM
@@ -80,5 +82,7 @@ Device may request an update:
 ### Robotdyn D1 Mini 16m
 
 ### Robotdyn WiFi-NodeM 32m
+
+### Robotdyn Mega-WiFi
 
 ### Robotdyn Mega-WiFi
