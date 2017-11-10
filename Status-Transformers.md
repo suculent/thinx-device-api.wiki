@@ -23,7 +23,22 @@ var transformer = function(status, device) {
 };
 ```
 
-# 2. Battery Example
+# 2. SimpleCell Example
+
+This shows one of SimpleCell device events converted to string.
+
+```
+// SimpleCell
+var transformer = function(status, device) { 
+  if (status == "52") {
+    return "Device moved.";
+  } else {
+    return status; 
+  }
+};
+```
+
+# 3. Battery Example
 
 ## Device
 
