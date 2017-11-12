@@ -2,6 +2,8 @@ This is internal feature in development. Similarly to AWS Lambda, it's a cloud-b
 
 As a user, you manage such functions and attach them to your device.
 
+*Prerequisite: *
+
 # Description
 
 Status transformer is a JavaScript function, that takes at least one parameter (`status` as string), and is expected to process it and return a human-readable value.
@@ -19,7 +21,6 @@ And one more thing... keep in mind, that you can also perform URL requests as we
 var transformer = function(status, device) {
     return status; 
 };
-return transformer = function(status, device);
 ```
 
 # 2. SimpleCell Example
@@ -35,7 +36,6 @@ var transformer = function(status, device) {
     return status; 
   }
 };
-return transformer = function(status, device);
 ```
 
 # 3. Battery Example
@@ -91,6 +91,4 @@ var transformer = function(status, device) {
       return s * (hex & 0x7fffff | 0x800000) * 1.0 / Math.pow(2, 23) * Math.pow(2, (e - 127));
     };
 };
-
-return transformer = function(status, device);
 ```
