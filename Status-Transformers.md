@@ -2,7 +2,7 @@ This is internal feature in development. Similarly to AWS Lambda, it's a cloud-b
 
 As a user, you manage such functions and attach them to your device.
 
-**Prerequisite:** Your function must be called `transformer(status, device)` in order to be called. Function must return processed first parameter `status` and optionaly can use `device` parameter with provided device details.
+**Prerequisite:** Your function must be declared as `transformer(status, device)` in order to be called. Function must return processed first parameter `status` and optionaly can use `device` parameter with provided device details.
 
 # Description
 
