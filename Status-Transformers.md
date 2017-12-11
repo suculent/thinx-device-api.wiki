@@ -63,8 +63,10 @@ var transformer = function(status, device) {
     if (tag == "ba") {
       const hex_voltage = ststr.substr(2, ststr.length - 2);						
       const voltage = hexToFloat(flipHexString("0x" + hex_voltage, 8));
-      if (voltage < 3.4) { 
-        icon = "#!"; // show yellow warning sign when battery is bellow specified level
+      if (voltage < 3.0) { 
+        icon = "#e"; // show red error sign when battery is empty
+      } else if (voltage > 3.0 && voltage < 3.4) { 
+        icon = "#w"; // show yellow warning sign when battery is bellow specified level
       }
       return "Battery " + voltage + " V" + icon;
     } else { 
