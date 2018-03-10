@@ -6,21 +6,15 @@ We're striving to write secure code while giving it off to public scrutiny, we e
 
 You can join us, if you are solving similar problem.
 
-This is second commit in order to start some documentation besides installation records for test server at [http://rtm.thinx.cloud](http://rtm.thinx.cloud).
-
-There are several things in need of documentation now, because there are takeovers between different platforms/environments/interfaces.
-
 # User Manual
 
 ## 5 steps to IoT heaven
 
 1. Create account at our example [THiNX](http://rtm.thinx.cloud) server
 2. Get API Key
-3. Check out platform library and insert API Key
+3. Check out platform library for your IoT device and insert API Key
 4. Register the device
 5. Observer, attach, rebuild, update, notify...
-
-
 
 ## Remote Things Management (RTM) Console Overview
 
@@ -31,7 +25,11 @@ You can perform device property updates as well as link, build and deploy firmwa
 Devices can be transferred between accounts.
 Config updates can pushed in bulk.
 
-The dashboard displays various information about the device, but most interesting would be probably the `status`. As many devices are not able to send anything except for a couple bytes, you can write and attach Status Transformer functions to your devices. Those will for example convert status 0xba8e3c662 to human-readable variant "Battery 3.42V".
+The dashboard displays various information about the device, but most interesting would be probably the `status`. As many devices are not able to send anything except for a couple bytes, you can write and attach **Status Transformer** JavaScript functions in your device detail. Those will for e.g. convert status 0xba8e3c662 from SigFox message to human-readable variant "Battery 3.42V" with optional `#e` tag for error and `#w` tag for warning.
+
+This value is updated by libraries’ `setStatus(String)` functions. 
+
+Just make sure you don't mix it with MQTT streams, that are NOT displayed on Dashboard but intended to be processed outside THiNX. Just for the order, these functions are named `publish(...)`, `publishStatus()` and `publishStatusUnretained()`.
 
 ### API KEYS
 
