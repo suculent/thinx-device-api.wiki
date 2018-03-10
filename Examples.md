@@ -1,3 +1,7 @@
+# Installing THiNX with Docker
+
+[thinx-docker](https://github.com/suculent/thinx-docker)
+
 # Using THiNXLib on ESP8266
 
 [Core Firmware Examples](https://github.com/suculent/thinx-firmware-esp8266/tree/master/examples)
