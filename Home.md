@@ -27,9 +27,7 @@ Config updates can pushed in bulk.
 
 The dashboard displays various information about the device, but most interesting would be probably the `status`. As many devices are not able to send anything except for a couple bytes, you can write and attach **Status Transformer** JavaScript functions in your device detail. Those will for e.g. convert status 0xba8e3c662 from SigFox message to human-readable variant "Battery 3.42V" with optional `#e` tag for error and `#w` tag for warning.
 
-This value is updated by libraries’ `setStatus(String)` functions. 
-
-Just make sure you don't mix it with MQTT streams, that are NOT displayed on Dashboard but intended to be processed outside THiNX. Just for the order, these functions are named `publish(...)`, `publishStatus()` and `publishStatusUnretained()`.
+This value is updated by libraries’ `setStatus(String)` functions in form of a HTTPS request. 
 
 ### API KEYS
 
@@ -45,6 +43,13 @@ Add your RSA keys for secure read-only access to your private git repositories.
 
 ### ENVIRONMENT
 Key-value based environment strings you define will be injected as variables to your source-code of the language you prefer. You can use this to inject SSID and PASSWORD of your WiFi (and even API Keys will be done like this soon) in case you don't want to store those in the GIT repository (e.g. your repo is public).
+
+### MQTT
+You can use your Owner ID (from Profile) and respective API Key to log into THiNX MQTT. You have rights limited to access your channels ownly.
+
+Data from MQTT streams are currently not displayed on Dashboard, but intended to be processed outside THiNX. In THiNXLibs those functions are called `publish(...)`, `publishStatus()` and `publishStatusUnretained()`.
+
+[This](https://github.com/suculent/thinx-example-flowers) example for ESP8266 shows how to redirect MQTT traffic from THiNX to your local broker and also includes tiny node.js ETL (extract-transform-load) script that scrapes humidity values from MQTT and forwards then to InfluxDB/Grafana instance for visualisation.
 
 ### HISTORY
 Browse in your your build logs, download artefacts or keep an eye on security with audit log.
