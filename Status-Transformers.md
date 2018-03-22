@@ -243,6 +243,6 @@ var transformer = function(status, device) {
     console.log("[OID:"+owner+"] [STLOG] "+result);
   });
 
-  return battery; // return status unchanged, may be processed by another transformer in chain
+  return battery; // return processed status (purely float value)
 }
 ```
