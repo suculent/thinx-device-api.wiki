@@ -147,23 +147,21 @@ var transformer = function(status, device) {
 
 	body.attachments = [
         {
-						author_name: device.alias,
-						author_icon: "https://rtm.thinx.cloud/assets/thinx/img/ioticons/b_small_" + device.icon + ".png",
+            author_name: device.alias,
+            author_icon: "https://rtm.thinx.cloud/assets/thinx/img/ioticons/b_small_" + device.icon + ".png",
             fallback: device.status,
             pretext: "_Your_ device just posted new status.",
             footer: "This message has been sent by THiNX Status Transformer.",
             image_url: "https://rtm.thinx.cloud/assets/thinx/img/ioticons/b_large_" + device.icon + ".png",
             thumb_url: "https://rtm.thinx.cloud/assets/thinx/img/ioticons/w_medium_" + device.icon + ".png",
             mrkdwn_in: ["pretext"],
-						color: color,
-            fields: [
-							{
-								title: device.status,
-								short: false
-							}
-						]
-        }
-    ];
+            color: color,
+            fields: [{
+                        title: device.status,
+                        short: false
+                    }]
+            }
+        ];
 
 
 	if ((typeof(device) !== "undefined") && device !== null) {
