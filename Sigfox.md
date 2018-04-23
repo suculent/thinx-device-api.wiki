@@ -1,12 +1,27 @@
+# THiNX SigFox Integration
+
+## Shared Callback Setting
+
+For both downlink and uplink callbacks, there's shared part of configuration on the backend.sigfox.com side:
+
+1. In Device Type select your device name and then Callbacks in right column. Create new (top right):
+
+* Type: Data (UPLINK for Registration, BIDIR for Downlink)
+* Channel: URL
+* Url pattern: https://thinx.cloud:7443/device/register
+* HTTP Method: POST
+
+Headers:
+* Authentication: <enter API Key generated in thinx.cloud settings>
+
+Content-type:
+* application/json
+
 Set this callback on developer.sigfox.com.
 
-* Change `owner` to your Owner ID, you'll find this in User Profile page.
-
-* Set `Authentication` header to one of your API Keys.
-
-* Set HTTP type to POST with application/json content type
-
 ## Uplink
+
+* Change `owner` to your Owner ID, you'll find this in User Profile page.
 
 ```
 {
@@ -29,7 +44,9 @@ Set this callback on developer.sigfox.com.
 
 ## Downlink
 
-Downlink callbacks are served from the `status` variable. Point the downlink HTTP POST callback from backend.sigox.com with following payload:
+* Change `owner` to your Owner ID, you'll find this in User Profile page.
+
+Downlink callback responses are currently based on the `status` variable, because it can be easily set and edited using Status Transformer. Point the downlink HTTP POST callback from backend.sigox.com with following payload:
 
 ```
 {
@@ -58,9 +75,12 @@ To send some data to your SigFox when requested, store it in your `device.status
 //
 
 var transformer = function(status, device) {
-    var response = 54321;
-    var bytes = response.hex();
-    console.log("SFDL:"+bytes);
-    return bytes;
+    return "87654321";
 };
+```
+
+This will generate following response to the SigFox backend:
+
+```
+{"deviceId":"36B854","downlinkData":"87654321"}
 ```
