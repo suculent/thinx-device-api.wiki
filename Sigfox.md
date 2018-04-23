@@ -1,6 +1,10 @@
-Set this callback on developer.sigfox.com (change `owner` to your Owner ID, you'll find this in User Profile page).
+Set this callback on developer.sigfox.com.
 
-Set `Authentication` header to one of your API Keys.
+* Change `owner` to your Owner ID, you'll find this in User Profile page.
+
+* Set `Authentication` header to one of your API Keys.
+
+* Set HTTP type to POST with application/json content type
 
 ```
 {
