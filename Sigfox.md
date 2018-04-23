@@ -2,20 +2,22 @@
 
 ## Shared Callback Setting
 
-For both downlink and uplink callbacks, there's shared part of configuration on the backend.sigfox.com side:
+For both downlink and uplink callbacks, there's shared part of configuration:
 
-1. In Device Type select your device name and then Callbacks in right column. Create new (top right):
+1. On the [https://backend.sigfox.com](https://backend.sigfox.com) open `Device Type`, select your *device name* and then *Callbacks* in right column. 
 
-* Type: Data (UPLINK for Registration, BIDIR for Downlink)
-* Channel: URL
-* Url pattern: https://thinx.cloud:7443/device/register
-* HTTP Method: POST
+2. Create new callback (the button is hidden in top right corner) with following options:
+
+* Type: `DATA` and `UPLINK` for basic Registration, `BIDIR` for Downlink request
+* Channel: `URL`
+* Url pattern: `https://thinx.cloud:7443/device/register`
+* HTTP Method: `POST`
 
 Headers:
-* Authentication: <enter API Key generated in thinx.cloud settings>
+* `Authentication: <enter API Key generated in thinx.cloud settings>`
 
 Content-type:
-* application/json
+* `application/json`
 
 Set this callback on developer.sigfox.com.
 
@@ -46,7 +48,9 @@ Set this callback on developer.sigfox.com.
 
 * Change `owner` to your Owner ID, you'll find this in User Profile page.
 
-Downlink callback responses are currently based on the `status` variable, because it can be easily set and edited using Status Transformer. Point the downlink HTTP POST callback from backend.sigox.com with following payload:
+Downlink callback is identified by the `ack: true` key. Responses are currently based on the `status` variable, because it can be easily set and edited using Status Transformer. In case you have better idea like holding separate binary status or downlink specific variable, please file a ticket.
+
+Point the downlink HTTP POST callback from backend.sigox.com with following payload:
 
 ```
 {
