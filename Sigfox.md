@@ -6,6 +6,8 @@ Set this callback on developer.sigfox.com.
 
 * Set HTTP type to POST with application/json content type
 
+## Uplink
+
 ```
 {
 	"registration": {
@@ -24,6 +26,8 @@ Set this callback on developer.sigfox.com.
 	}
 }
 ```
+
+## Downlink
 
 Downlink callbacks are served from the `status` variable. Point the downlink HTTP POST callback from backend.sigox.com with following payload:
 
@@ -44,4 +48,19 @@ Downlink callbacks are served from the `status` variable. Point the downlink HTT
     "ack": "{ack}"
   }
 }
+```
+
+To send some data to your SigFox when requested, store it in your `device.status` variable using Status Transformer, e.g.
+
+```
+//
+// Sample SigFox Downlink Transformer
+//
+
+var transformer = function(status, device) {
+    var response = 54321;
+    var bytes = response.hex();
+    console.log("SFDL:"+bytes);
+    return bytes;
+};
 ```
