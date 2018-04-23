@@ -2,8 +2,6 @@ Set this callback on developer.sigfox.com (change `owner` to your Owner ID, you'
 
 Set `Authentication` header to one of your API Keys.
 
-Change `cedc16bb6bb06daaa3ff6d30666d91aacd6e3efbf9abbc151b4dcade59af7c12` to your owner ID.
-
 ```
 {
 	"registration": {
@@ -12,7 +10,7 @@ Change `cedc16bb6bb06daaa3ff6d30666d91aacd6e3efbf9abbc151b4dcade59af7c12` to you
 		"firmware": "Sigfox",
 		"version": "1.0.0",
 		"alias": "{device}",
-		"owner": "cedc16bb6bb06daaa3ff6d30666d91aacd6e3efbf9abbc151b4dcade59af7c12",
+		"owner": "<enter-your-owner-id>",
 		"platform": "sigfox",
 		"snr": "{snr}",
 		"rssi": "{rssi}",
@@ -32,7 +30,7 @@ Downlink callbacks are served from the `status` variable. Point the downlink HTT
     "firmware": "Sigfox",
     "version": "1.0.0",
     "alias": "{device}",
-    "owner": "cedc16bb6bb06daaa3ff6d30666d91aacd6e3efbf9abbc151b4dcade59af7c12",
+    "owner": "<enter-your-owner-id>",
     "platform": "sigfox",
     "snr": "{snr}",
     "rssi": "{rssi}",
