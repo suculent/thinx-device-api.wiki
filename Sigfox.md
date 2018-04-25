@@ -77,7 +77,7 @@ Point the downlink HTTP POST callback from backend.sigox.com with following payl
 }
 ```
 
-To send some data to your SigFox when requested, store it in your `device.status` variable by adding Status Transformer in the SigFox Device Detail on THiNX, e.g.
+To send some data to your SigFox when requested, store it in your `device.status` variable by adding Status Transformer in the SigFox Device Detail on [THiNX Dashboard](https://rtm.thinx.cloud), e.g.
 
 ```
 //
