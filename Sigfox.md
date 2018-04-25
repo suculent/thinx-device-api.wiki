@@ -44,7 +44,11 @@ Set this callback on developer.sigfox.com.
 }
 ```
 
+Now, it's right time to send an uplink request from your SigFox device by sending some data, e.g. `AT$SF=cafebabecafebabe`. As soon as the request completes, your device will appear on THiNX Dashboard.
+
 ## Downlink
+
+To configure a downlink, select a SigFox device on your Dashboard and Edit it (pencil icon).
 
 * Change `owner` to your Owner ID, you'll find this in User Profile page.
 
@@ -73,7 +77,7 @@ Point the downlink HTTP POST callback from backend.sigox.com with following payl
 }
 ```
 
-To send some data to your SigFox when requested, store it in your `device.status` variable using Status Transformer, e.g.
+To send some data to your SigFox when requested, store it in your `device.status` variable by adding Status Transformer in the SigFox Device Detail on THiNX, e.g.
 
 ```
 //
@@ -81,12 +85,9 @@ To send some data to your SigFox when requested, store it in your `device.status
 //
 
 var transformer = function(status, device) {
+    // incoming status is ignored here for sake of simplicity
     return "AABBCCDDEEFF0011";
 };
 ```
 
-This will generate following response to the SigFox backend:
-
-```
-{"deviceId":"36B854","downlinkData":"AABBCCDDEEFF0011"}
-```
+You may send the dowlink request from your SigFox device now, e.g. `AT$SF=cafebabecafebabe,1`. As soon as the request completes, your SigFox device should receive `RX=AA BB CC DD EE FF 00 11`
