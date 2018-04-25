@@ -79,12 +79,12 @@ To send some data to your SigFox when requested, store it in your `device.status
 //
 
 var transformer = function(status, device) {
-    return "87654321";
+    return "AABBCCDDEEFF0011";
 };
 ```
 
 This will generate following response to the SigFox backend:
 
 ```
-{"deviceId":"36B854","downlinkData":"87654321"}
+{"deviceId":"36B854","downlinkData":"AABBCCDDEEFF0011"}
 ```
