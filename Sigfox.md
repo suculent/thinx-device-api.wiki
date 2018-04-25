@@ -48,7 +48,7 @@ Set this callback on developer.sigfox.com.
 
 * Change `owner` to your Owner ID, you'll find this in User Profile page.
 
-* Give SigFox directions on how to unwrap the payload. If unsure, enter just `str::char:7` to handle payload as 8-byte string of characters to the `Custom payload config` otherwise you'll end up with INVALID_PAYLOAD response from SigFox however the response is valid.
+* Go to backend.sigfox.com and create a new BIDIR callback (use shared configuration from above). Additionally, give SigFox directions on how to unwrap the payload. If unsure, enter just `str::char:7` into the `Custom payload config` field to handle payload as 8-byte string of characters. Otherwise you'll end up with INVALID_PAYLOAD response from SigFox even though the outgoing THiNX response would be valid.
 
 Downlink callback is identified by the `ack: true` key. Responses are currently based on the `status` variable, because it can be easily set and edited using Status Transformer. In case you have better idea like holding separate binary status or downlink specific variable, please file a ticket.
 
