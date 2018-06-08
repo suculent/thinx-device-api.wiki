@@ -6,9 +6,9 @@
 
 [Core Firmware Examples](https://github.com/suculent/thinx-firmware-esp8266/tree/master/examples)
 
-[Core Firmware Examples for Arduino IDE](https://github.com/suculent/thinx-firmware-esp8266-ino)
+[Project Example for Arduino IDE](https://github.com/suculent/thinx-firmware-esp8266-ino)
 
-[Core Firmware Examples for PlatformIO](https://github.com/suculent/thinx-firmware-esp8266-pio)
+[Project Example for PlatformIO](https://github.com/suculent/thinx-firmware-esp8266-pio)
 
 [Quadruple Humidity Monitor for MQTT/InfluxDB/Grafana](https://github.com/suculent/thinx-example-flowers)
 
