@@ -18,4 +18,4 @@
 
 [Core Firmware Examples for Arduino IDE](https://github.com/suculent/thinx-firmware-esp32/tree/master/examples/thinx-esp32-example)
 
-[Core Firmware Examples for PlatformIO](https://github.com/suculent/thinx-firmware-esp8266-pio)
+[Core Firmware Examples for PlatformIO](https://github.com/suculent/thinx-firmware-esp8266-pio/tree/master/lib/thinx-firmware-esp8266-master/examples)
