@@ -11,8 +11,8 @@ You can join us, if you are solving similar problem.
 ## 5 steps to IoT heaven
 
 1. Create account at our example [THiNX](http://rtm.thinx.cloud) server
-2. Get API Key
-3. Check out platform library for your IoT device and insert API Key
+2. Create new API Key and get your Owner ID from Settings > User Profile page.
+3. Check out platform library for your IoT device and insert API Key and Owner ID
 4. Register the device
 5. Observer, attach, rebuild, update, notify...
 
