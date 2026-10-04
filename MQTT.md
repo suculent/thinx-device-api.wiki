@@ -33,7 +33,7 @@ Secondary purposes are: firmware update (multi-file+ott), actionable notificatio
 
 THiNX server enables the authentication on MQTT on device registration.
 
-Client devices must authenticate to the MQTT broker at `thinx.cloud` on ports `1883` and `8883` using their `owner_id` and `api_key` used on registration as MQTT as username/password. 
+Client devices must authenticate to the MQTT broker at `thinx.cloud` on ports `1883` and `8883` using their `udid` (assigned on registration) as username and the `api_key` used on registration as password. A device may only access its own Device and Status channels and the owner's Shared channels. 
 
 
 ## Channels
@@ -47,6 +47,8 @@ There are two designated channels:
 
 Device SHOULD send status notifications and registration data to this channel in order to aquire possible firmware update.
 
+> The server applies status and registration messages from this channel only when it runs with `THINX_MQTT_DEVICE_WRITES=1` (off by default).
+
 Status channels take all the heavy annoying high-speed traffic.
 		
         
@@ -59,7 +61,7 @@ The device channel is used for human communication to the device (e.g. respond t
 
 ### Shared Channel
 
-**/owner_id/shared** - for user communication between devices of same owner
+**/owner_id/shared/#** - for user communication between devices of same owner
 
 The device channel is used for machine-to-machine communication between devices of same owner, because devices otherwise do not have access to others’ channels.
 
@@ -80,6 +82,7 @@ Device CAN send following message to this channel in order to aquire possible fi
 
         { "registration":
             { "mac":"5CCF7FE4631D",
+              "udid":"41528570-6965-11e7-9b6d-6924bbc83a7c",
               "firmware":"thinx-firmware-esp8266-1.7.24:2017-07-25",
               "version":"1.7.24",
               "commit":"24e715f7fb5dc3ebe228165dae45fa933fade1bd",
@@ -89,10 +92,12 @@ Device CAN send following message to this channel in order to aquire possible fi
             }
         }
     
+The registration is accepted only from an already registered device: it must be published to the device's own `/owner_id/udid/status` channel and name that `udid` and `owner`. It is skipped when the device has checked in within the last 5 minutes.
+
 In case the 'commit' parameter is omitted, version will be used for matching.
 The 'alias' parameter can be ommitted as well, because it's only informative and not processed in any way.
         
-The backend may reply with either `OK` or `UPDATE_AVAILABLE` response types.
+The backend replies on the Device Channel with either `OK` or `FIRMWARE_UPDATE` status (the latter carries an `ott` for downloading the update).
 
 ### Actionable Notifications
 

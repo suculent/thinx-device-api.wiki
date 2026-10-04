@@ -8,9 +8,11 @@ API endpoint for accessing the firmware update is `/device/firmware` but the `FI
 
 Firmware update will be commenced immediately only, if the  `THINX_AUTO_UPDATE` environment variable in the device firmware is changed from default value `false` to true.
 
+On the server side, the update is offered on device check-in only when the device's `auto_update` property is enabled in THiNX (it is disabled for a newly registered device).
+
 In case the auto-update is disabled by default, device owner will receive retained MQTT message forwarded through websocket upon his login to the administration UI (RTM).
 
-For development and service purposes, there's also a __Forced Update__ available. It will be commenced in case the request body contains a `"forced":"true"` key-value. 
+For development and service purposes, there's also a __Forced Update__ available. It will be commenced in case the request body contains a `"forced":true` key-value. 
 
 Different methods for performing the firmware update are available:
 
@@ -22,13 +24,15 @@ This method may deprecate in favour of optinally multi-file uploads using OTT (b
 
 ## OTT
 
-Device sends HTTP(S) POST request to the API endpoint (`/device/`) while having `"use":"ott"` as a part of the request. The request is authenticated by API Key only and will support plain HTTP transfers in the future, in order to support legacy low-performance devices without TLS and/or security gateway.
+Device sends HTTP(S) POST request to the API endpoint (`/device/firmware`) while having `"use":"ott"` as a part of the request. The request is authenticated by API Key only. Plain HTTP is accepted on the legacy device port 7442 (next to HTTPS on 7443), in order to support legacy low-performance devices without TLS and/or security gateway.
 
 Higher level of security (TLS) can be enforced by starting THiNX-Connect on your local network. THiNX-Connect is a HTTP-to-HTTPS gateway that serves as a secure tunnel between your HTTP-only devices and the THiNX cloud.
 
 > If the `use` attribute is not set, __Simple__ transfer will be falled back to.
 
 Device will retrieve only the OTT (one-time-token) and can asynchronously use it to retrieve data using simple HTTPS GET (request is not authenticated) anytime in next 24 hours or in 1 hour from first attempt to use the token.
+
+The token is redeemed with `GET /device/firmware?ott=<token>`, which answers the raw firmware binary (`Content-Type: application/octet-stream`) with `Content-Length` and an `x-MD5` header carrying its MD5 checksum.
 
 OTT request is currently supported only by single-file/whole-firmware updates (Arduino, Platformio).
 
@@ -39,6 +43,8 @@ Request is the retrieved using the OTT value when the `/device/firmware` API is 
 ## Multi-file
 
 Device sends HTTPS POST request to the API endpoint (`/device/firmware`) and will retrieve JSON object with multiple files immediately.
+
+> Not implemented yet: for NodeMCU, Micropython, MongooseOS and NodeJS builds the update request fails and no files are returned.
 
 # Implementation
 

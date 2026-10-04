@@ -64,9 +64,9 @@ Device may request an update:
 
 * User activation: The e-mail `cimrman@thinx.cloud` will not receive error when already exists.
 
-* User activation: The username `test` will receive the activation key in response, instead of having to wait for an e-mail.
+* User activation: When the server runs with `ENVIRONMENT=test` or `development`, the activation key is returned in response, instead of an e-mail being sent.
 
-* Password reset: The username `test` will receive the reset key in response, instead of having to wait for an e-mail.
+* Password reset: When the server runs with `ENVIRONMENT=test` or `development`, the reset key is returned in response, instead of an e-mail being sent.
 
 
 ## Test Devices
@@ -86,7 +86,5 @@ Device may request an update:
 ### Robotdyn Mega-WiFi
 
 ## Currently Unsupported Devices (on Roadmap)
-
-### ESP32 WROOM
 
 ### Heltec HTPT-WB32LA (LoRa)

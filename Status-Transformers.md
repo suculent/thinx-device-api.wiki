@@ -11,7 +11,7 @@ Optionally, the function can receive a limited device descriptor, that should he
 In case the transformer will not return anything, status will not be transformed, but the function will executed.
 And one more thing... keep in mind, that you can also perform URL requests as well as a webhook to integrate any other service outside THiNX.
 
-> Status Transformers are not expected to be executed inside thinx-device-api. There will be separate execution environment dedicated using Docker, or possibly using AWS Lambda Integration.
+> Status Transformers are not executed inside thinx-device-api. They run in the separate `transformer` service, a sandboxed Node.js execution environment in Docker.
 
 # 1. Minimal Example
 
@@ -58,10 +58,10 @@ IoT device is sending its battery voltage. The value is prefixed by `0xba` (batt
 var transformer = function(status, device) {
 
     // Check the prefix for 'ba'
-    const tag = ststr.substr(0, 2); // start, length
+    const tag = status.substr(0, 2); // start, length
     var icon = "";
     if (tag == "ba") {
-      const hex_voltage = ststr.substr(2, ststr.length - 2);
+      const hex_voltage = status.substr(2, status.length - 2);
       const voltage = hexToFloat(flipHexString("0x" + hex_voltage, 8));
       if (voltage < 3.0) {
         icon = "#e"; // show red error sign when battery is empty
@@ -78,20 +78,20 @@ var transformer = function(status, device) {
     //
 
     // Converts between endians
-    var flipHexString = function(hexValue, hexDigits) {
+    function flipHexString(hexValue, hexDigits) {
       var h = hexValue.substr(0, 2);
       for (var i = 0; i < hexDigits; ++i) {
         h += hexValue.substr(2 + (hexDigits - 1 - i) * 2, 2);
       }
       return h;
-    };
+    }
 
     // Converts hexadecimal value to float
-    var hexToFloat = function(hex) {
+    function hexToFloat(hex) {
       var s = hex >> 31 ? -1 : 1;
       var e = (hex >> 23) & 0xFF;
       return s * (hex & 0x7fffff | 0x800000) * 1.0 / Math.pow(2, 23) * Math.pow(2, (e - 127));
-    };
+    }
 };
 ```
 
