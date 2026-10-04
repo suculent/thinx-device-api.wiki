@@ -9,9 +9,9 @@ As a user, you manage such functions and attach them to your device.
 Status transformer is a JavaScript function, that takes at least one parameter (`status` as string), and is expected to process it and return a human-readable value.
 Optionally, the function can receive a limited device descriptor, that should help you identifying the device using UDID or Alias.
 In case the transformer will not return anything, status will not be transformed, but the function will executed.
-And one more thing... keep in mind, that you can also perform URL requests as well as a webhook to integrate any other service outside THiNX.
+Transformers cannot perform URL requests or webhooks: the sandbox has no `require`, filesystem or network access. Besides `status` and `device`, only a `log(...)` function is available.
 
-> Status Transformers are not executed inside thinx-device-api. They run in the separate `transformer` service, a sandboxed Node.js execution environment in Docker.
+> Status Transformers are not executed inside thinx-device-api. They run in the separate `transformer` service (Docker), each inside an `isolated-vm` sandbox with a memory limit and a time limit (1 second by default).
 
 # 1. Minimal Example
 
@@ -97,6 +97,8 @@ var transformer = function(status, device) {
 
 # 4. Slack Webhook Example
 
+> This example no longer works: transformers run in a sandbox without `require` or network access (see the note above). Kept for reference.
+
 This example does not transform status in any way, returns input value as it, while it splits the data flow and forwards each message with a webhook to Slack.
 And yes, you can easily fry it, if you'll shell your MQTT queue too much.
 
@@ -109,7 +111,7 @@ And yes, you can easily fry it, if you'll shell your MQTT queue too much.
 var transformer = function(status, device) {
 
 	var https = require("https");
-	var slack_path = "/services/T6V3DBVUN/B9V7F7XAT/MvvMI72kBi1S5bqcFXYZ1Ad2"
+	var slack_path = "/services/<your-slack-webhook-path>"
 
 	// Takes non-transformer `status` as a body of the message.
 	// Transform/format its value here, if required.
@@ -191,6 +193,8 @@ var transformer = function(status, device) {
 ```
 
 # 5. Data Storage and Visualisation
+
+> This example no longer works: transformers run in a sandbox without `require` or network access (see the note above). Kept for reference.
 
 This example saves data directly into optional [InfluxDB/Grafana docker container](https://github.com/philhawthorne/docker-influxdb-grafana). Contact THiNX administrators for database and access while the database creation and access to logs is not implemented.
 
